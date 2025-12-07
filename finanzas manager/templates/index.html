@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+                <h1>Finanzas Manager</h1>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+                <div class="card summary-card income" id="ingresos_total" data-value="{{ ingresos }}">
+                    <div class="icon-wrapper"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="card-content">
+                        <h3>Ingresos</h3>
+                        <p class="amount">S/. {{ "%.2f"|format(ingresos) }}</p>
+                    </div>
+                </div>
+                <div class="card summary-card expense" id="gastos_total" data-value="{{ gastos }}">
+                    <div class="icon-wrapper"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                    <div class="card-content">
+                        <h3>Gastos</h3>
+                        <p class="amount">S/. {{ "%.2f"|format(gastos) }}</p>
+                    </div>
+                </div>
+                <div class="card summary-card balance">
+                    <div class="icon-wrapper"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <div class="card-content">
+                        <h3>Balance Total</h3>
+                        <p class="amount">S/. {{ "%.2f"|format(balance) }}</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="card chart-card">
+                    <h3><i class="fa-solid fa-chart-line"></i> Evolución del Balance</h3>
+                    <div class="canvas-container">
+                        <canvas id="grafico"></canvas>
+                    </div>
+                </div>
+                <div class="card chart-card">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Distribución</h3>
+                    <div class="canvas-container">
+                        <canvas id="grafico_pastel"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Grid: Form & Table -->
+            <section class="content-grid">
+                <!-- Add Transaction Form -->
+                <div class="card form-card">
+                    <h3><i class="fa-solid fa-circle-plus"></i> Nueva Transacción</h3>
+                    <form action="/agregar" method="POST" class="transaction-form">
+                        <div class="form-group">
+                            <label>Tipo</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="tipo" value="ingreso" checked>
+                                    <span class="radio-custom income"><i class="fa-solid fa-plus"></i> Ingreso</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tipo" value="gasto">
+                                    <span class="radio-custom expense"><i class="fa-solid fa-minus"></i> Gasto</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="monto">Monto (S/.)</label>
+                            <input type="number" id="monto" name="monto" step="0.01" placeholder="0.00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="categoria">Categoría</label>
+                            <select name="categoria" id="categoria">
+                                <option value="General">General</option>
+                                <option value="Comida">Comida</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Servicios">Servicios</option>
+                                <option value="Entretenimiento">Entretenimiento</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Salario">Salario</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descripcion">Descripción</label>
+                            <input type="text" id="descripcion" name="descripcion" placeholder="Ej: Compra semanal">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Registrar Transacción</button>
+                    </form>
+                </div>
+
+                <!-- Recent Transactions Table -->
+                <div class="card table-card">
+                    <h3><i class="fa-solid fa-list"></i> Historial Reciente</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Categoría</th>
+                                    <th>Descripción</th>
+                                    <th class="text-right">Monto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for t in transacciones %}
+                                <tr class="row-{{ t.tipo }}">
+                                    <td>{{ t.fecha }}</td>
+                                    <td>
+                                        <span class="badge {{ t.tipo }}">
+                                            {{ t.tipo|capitalize }}
+                                        </span>
+                                    </td>
+                                    <td>{{ t.categoria }}</td>
+                                    <td>{{ t.descripcion }}</td>
+                                    <td class="text-right font-bold">
+                                        {% if t.tipo == 'ingreso' %}+{% else %}-{% endif %} 
+                                        S/. {{ "%.2f"|format(t.monto) }}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center">No hay transacciones registradas.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Set default date to today
+        document.getElementById('fecha').valueAsDate = new Date();
+    </script>
+    <script src="/static/static.js"></script>
+</body>
+</html>

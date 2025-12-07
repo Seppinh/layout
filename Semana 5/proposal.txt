@@ -1,0 +1,65 @@
+CSE 111 Proposal for a Student Chosen Program
+
+    (This is a proposal. All proposals are written with our best
+    knowledge at the beginning of a project. As we progress from the
+    beginning to the end of a project, we gain more knowledge, and we
+    change some of our proposed ideas. This is part of completing any
+    project and is fine.  However, we still must write a proposal so
+    that our teachers or supervisors know what we intend to do. Please
+    answer each of the following questions to the best of your
+    knowledge.)
+
+Giuseppe COmentary:
+    First, I'm not sure if I can share this, but I recently developed a financial management program as part of my practical training. It still needs further development, and I believe it's very important. As a member, one of the most important things for us, after service and obedience, is self-sufficiency. This program is quite basic, so to speak, but it's functional, and I think it could help solve financial problems by tracking all our income and potential expenses, and by setting aside 10% of the surplus to give as a tithe. I'd like to know if I could use this almost-developed program as my project.
+
+1. What is the title of your program?
+    (possibly) finance manager
+
+2. What real-world problem will your program address or help to solve?
+    solve potential personal and family money management problems by setting aside 10% of the surplus to tithe to the church
+
+3. What will you learn from developing this program?
+    I believe I could learn more about the real problems people face and how to solve them through software development and by combining it with divine obligations.
+
+4. What Python modules will your program use?
+
+    (Some examples are: csv, datetime, functools, matplotlib, math,
+    pandas, pytest, random, requests, and tkinter.)
+
+    Well, my code uses Tkinter because I wanted to make an app, but I realized I lacked the knowledge to develop it properly, and with my recent knowledge I feel capable.
+
+5. List the names of functions you will need?
+
+    (Remember that the most reusable functions don't get user input and
+    don't print results but instead have parameters and return a result.
+    Functions that get user input and print results are important and do
+    useful work but are not easily reusable.)
+
+    (Remember also that it's hard to test functions that get user input
+    and print results. It's easy to test functions that don't get user
+    input and don't print results but instead have parameters and return
+    a result. Therefore, you should write most of your program functions
+    to have parameters and return a result.)
+
+    I wouldn't know how to answer this because this finance manager is code I wrote two months ago, but when I review it again I'll add the answer at the end of my code as a comment.
+
+6. List the names of the test functions you will write.   
+
+    def main():
+
+     def __init__(self, root)
+     def crear_interfaz(self):
+
+     def agregar_ingreso(self):
+        self.agregar_transaccion("Ingreso")
+
+    def agregar_gasto(self):
+        self.agregar_transaccion("Gasto")
+
+    def agregar_transaccion(self, tipo):
+        descripcion = self.descripcion_entry.get()
+
+       GC:Would these definitions be correct?, But these are some of the comments I made, and others too.
+
+    
+
